@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b18"><title>ORBIT — Personal AI</title>
+<style>
+:root{--bg:#080b18;--panel:#11172a;--panel2:#151d35;--line:#26304d;--text:#f4f6ff;--muted:#98a4c2;--blue:#5b8cff;--violet:#9b6cff;--cyan:#58d9f5;--good:#50d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2851 0,transparent 48%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:520px;min-height:100dvh;margin:auto;position:relative;padding-bottom:92px;background:linear-gradient(180deg,rgba(11,16,34,.45),rgba(8,11,24,.98))}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:rgba(8,11,24,.86);backdrop-filter:blur(18px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px}.brandmark{width:32px;height:32px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;box-shadow:0 0 22px #637cff66}.brandmark:after{content:"";width:13px;height:13px;border:2px solid white;border-radius:50%;box-shadow:0 0 8px white}.header-right{display:flex;gap:8px}.iconbtn{width:38px;height:38px;border:1px solid var(--line);background:#11172a;border-radius:13px}
+main{padding:22px 18px}.screen{display:none;animation:fade .22s ease}.screen.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;color:#9aabdf;letter-spacing:2px;text-transform:uppercase;font-weight:700}.hello{font-size:28px;line-height:1.15;margin:8px 0 5px}.sub{color:var(--muted);line-height:1.5}.orb-wrap{display:grid;place-items:center;padding:25px 0 20px}.orb{width:164px;height:164px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#d6e8ff 0,#7baaff 10%,#4d6ff0 28%,#6d42d4 53%,#131a49 72%);box-shadow:0 0 35px #587bff66,0 0 85px #7549dc44,inset -14px -18px 30px #070b20;animation:float 4s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-12px;border:1px solid #789aff55;border-radius:50%;transform:rotate(-25deg) scaleY(.35)}.orb:after{inset:-21px;transform:rotate(35deg) scaleY(.35);border-color:#a17aff44}@keyframes float{50%{transform:translateY(-7px);box-shadow:0 0 48px #587bff88,0 0 100px #7549dc55}}
+.center{text-align:center}.orb-caption{font-size:12px;color:#aebce4;letter-spacing:1.5px;margin-top:4px}
+.primary{border:0;border-radius:15px;padding:14px 18px;background:linear-gradient(110deg,#477ef6,#8658e9);font-weight:700;box-shadow:0 9px 24px #4e68e633}.secondary{border:1px solid var(--line);background:#151d35;border-radius:14px;padding:12px 15px;font-weight:600}
+.ask{display:flex;gap:8px;margin-top:20px;background:#11172a;border:1px solid #303b60;border-radius:18px;padding:7px}.ask input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:0 9px}.send{width:42px;height:42px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--violet));font-size:18px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.section-head h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tile{border:1px solid var(--line);background:linear-gradient(145deg,#151d35,#0f1528);border-radius:18px;padding:15px;min-height:112px;text-align:left}.tile .ico{font-size:21px;margin-bottom:12px}.tile b{display:block;font-size:14px}.tile small{color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+.card{background:linear-gradient(145deg,#141c33,#0e1426);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:11px;color:#b6c9ff;background:#26365d;border:1px solid #3c548a;padding:5px 9px;border-radius:99px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:rgba(10,14,29,.94);border-top:1px solid #26304d;backdrop-filter:blur(18px);z-index:10}
+nav button{border:0;background:transparent;color:#7e8baa;display:grid;gap:4px;justify-items:center;font-size:10px;min-width:55px}nav button span{font-size:19px}nav button.active{color:#9bb8ff}
+.chat-area{display:flex;flex-direction:column;gap:12px;min-height:52vh;padding:12px 0 18px}.bubble{max-width:88%;padding:13px 14px;border-radius:17px;line-height:1.5;white-space:pre-wrap}.bot{align-self:flex-start;background:#171f38;border:1px solid #2a3658;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#3d6fe3,#704fd0);border-bottom-right-radius:5px}.chat-compose{position:sticky;bottom:84px;background:#11172a;border:1px solid #344064;border-radius:17px;padding:7px;display:flex;gap:8px}.chat-compose textarea{flex:1;resize:none;min-height:42px;max-height:100px;background:transparent;color:white;border:0;outline:0;padding:10px}
+.field{width:100%;padding:13px;border-radius:12px;background:#090f20;border:1px solid var(--line);color:white;margin:8px 0 14px}.task{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #222c46}.task input{accent-color:#6d8dff;width:18px;height:18px}.task.done span{text-decoration:line-through;color:#71809e}
+.notice{font-size:12px;color:#b4c2e2;background:#121d36;border:1px solid #2c426f;padding:12px;border-radius:13px;line-height:1.5}.empty{padding:30px 10px;text-align:center;color:var(--muted)}.tag{color:#74d7bd;font-size:11px}
+@media(min-width:520px){body{padding:14px 0}.app{border:1px solid #202b48;border-radius:28px;overflow:hidden;min-height:calc(100dvh - 28px)}nav{bottom:14px;border-radius:0 0 28px 28px}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="brandmark"></div><span>ORBIT</span></div><div class="header-right"><button class="iconbtn" onclick="show('notifications')" aria-label="Notifications">♧</button><button class="iconbtn" onclick="show('settings')" aria-label="Settings">⚙</button></div></header>
+<main>
+<section id="home" class="screen active">
+<div class="eyebrow">YOUR PERSONAL AI</div><h1 class="hello">Good evening.</h1><div class="sub">What would you like to accomplish today?</div>
+<div class="orb-wrap"><div class="orb"></div><div class="orb-caption">ORBIT IS READY</div></div>
+<div class="center"><button class="primary" onclick="show('chat')">Start a conversation&nbsp; →</button></div>
+<div class="ask"><input id="homeAsk" placeholder="Ask ORBIT anything..." onkeydown="if(event.key==='Enter')homeSend()"><button class="send" onclick="homeSend()">↑</button></div>
+<div class="section-head"><h3>Your workspace</h3><span class="muted">Explore ORBIT</span></div>
+<div class="grid">
+<button class="tile" onclick="show('chat')"><div class="ico">✦</div><b>Intelligence</b><small>Ask, think and create</small></button>
+<button class="tile" onclick="show('planner')"><div class="ico">◷</div><b>Planner</b><small>Tasks, plans and goals</small></button>
+<button class="tile" onclick="show('memory')"><div class="ico">◈</div><b>Memory</b><small>Your saved information</small></button>
+<button class="tile" onclick="show('voice')"><div class="ico">◉</div><b>Voice</b><small>Talk with ORBIT</small></button>
+</div>
+<div class="section-head"><h3>More from ORBIT</h3></div>
+<div class="grid">
+<button class="tile" onclick="show('learn')"><div class="ico">⌘</div><b>Learn</b><small>Build knowledge and skills</small></button>
+<button class="tile" onclick="show('studio')"><div class="ico">✧</div><b>Studio</b><small>Ideas and creation</small></button>
+</div>
+</section>
+<section id="chat" class="screen">
+<div class="row"><div><div class="eyebrow">ORBIT INTELLIGENCE</div><h2 style="margin:6px 0">Conversation</h2></div><span class="pill" id="connection">Not connected</span></div>
+<div class="notice" id="connectNotice">This prototype is ready for a live AI connection. Until a secure backend is configured, it will not pretend preset replies are real AI answers.</div>
+<div class="chat-area" id="chatArea"><div class="bubble bot">Hello! I'm ORBIT. What would you like to talk about?</div></div>
+<div class="chat-compose"><textarea id="chatInput" rows="1" placeholder="Message ORBIT..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea><button class="send" onclick="sendChat()">↑</button></div>
+</section>
+<section id="voice" class="screen center"><div class="eyebrow">ORBIT VOICE</div><h2>Talk naturally.</h2><p class="sub">Voice interaction preview. Your browser may support spoken responses.</p><div class="orb-wrap"><div class="orb" style="width:190px;height:190px"></div></div><button class="primary" onclick="speakDemo()">▶ Play voice preview</button><p class="muted" id="voiceStatus">Microphone recording is not enabled in this prototype.</p></section>
+<section id="planner" class="screen"><div class="eyebrow">YOUR DAY, IN CONTROL</div><h2>Planner</h2><p class="sub">Keep your next steps in one place.</p><div class="card"><div class="row"><b>Add a task</b><span class="pill">Personal workspace</span></div><input class="field" id="taskInput" placeholder="What do you need to do?"><button class="primary" onclick="addTask()">Add task</button></div><div class="section-head"><h3>Your tasks</h3><span class="muted" id="taskCount">0 tasks</span></div><div id="tasks"></div></section>
+<section id="memory" class="screen"><div class="eyebrow">YOUR CONTEXT, YOUR CONTROL</div><h2>Memory</h2><p class="sub">Save useful information for this prototype session.</p><div class="notice">Demo memory stays in this browser only. Do not enter passwords or sensitive information.</div><div class="card"><input class="field" id="memoryInput" placeholder="Something you want ORBIT to remember"><button class="primary" onclick="addMemory()">Save memory</button></div><div id="memories"></div></section>
+<section id="learn" class="screen"><div class="eyebrow">ORBIT LEARN</div><h2>Learn something new.</h2><p class="sub">A space for explanations, study support and skill-building.</p><button class="tile" style="width:100%" onclick="openPrompt('Explain a difficult topic in simple steps.')"><b>📘 Understand a topic</b><small>Ask ORBIT to break it down.</small></button><button class="tile" style="width:100%;margin-top:10px" onclick="openPrompt('Help me create a study plan for this week.')"><b>🗓 Build a study plan</b><small>Turn your learning goal into steps.</small></button></section>
+<section id="studio" class="screen"><div class="eyebrow">ORBIT STUDIO</div><h2>Make ideas happen.</h2><p class="sub">Use AI to brainstorm, draft and shape your next idea once Intelligence is connected.</p><div class="card"><b>Start with an idea</b><textarea class="field" id="idea" rows="3" placeholder="Describe what you want to create..."></textarea><button class="primary" onclick="studioSend()">Work on this idea</button></div></section>
+<section id="settings" class="screen"><div class="eyebrow">CONTROL CENTRE</div><h2>Settings & Trust</h2><p class="sub">Configure your prototype connection.</p><div class="card"><b>AI backend URL</b><p class="muted">Enter the HTTPS address of your deployed ORBIT backend. Never paste an AI provider secret key here.</p><input class="field" id="apiUrl" placeholder="https://your-orbit-api.example.com"><button class="primary" onclick="saveEndpoint()">Save connection</button><p class="muted" id="apiStatus"></p></div><div class="card"><b>Privacy controls</b><p class="sub">Microphone: off<br>Personal data upload: off<br>Third-party integrations: off<br>Local demo tasks and memory: stored only in this browser session.</p></div></section>
+<section id="notifications" class="screen"><div class="eyebrow">UPDATES</div><h2>Notifications</h2><div class="empty">You're all caught up.</div></section>
+</main>
+<nav>
+<button class="active" data-tab="home" onclick="show('home')"><span>⌂</span>Home</button>
+<button data-tab="chat" onclick="show('chat')"><span>✦</span>Ask</button>
+<button data-tab="planner" onclick="show('planner')"><span>◷</span>Planner</button>
+<button data-tab="memory" onclick="show('memory')"><span>◈</span>Memory</button>
+<button data-tab="voice" onclick="show('voice')"><span>◉</span>Voice</button>
+</nav></div>
+<script>
+let history=[],tasks=[],memories=[],endpoint='';
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='settings')document.getElementById('apiUrl').value=endpoint;window.scrollTo(0,0)}
+function homeSend(){let v=document.getElementById('homeAsk').value.trim();if(!v)return;document.getElementById('homeAsk').value='';show('chat');document.getElementById('chatInput').value=v;sendChat()}
+function openPrompt(t){show('chat');document.getElementById('chatInput').value=t;sendChat()}
+function addBubble(text,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=text;document.getElementById('chatArea').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'})}
+async function sendChat(){let input=document.getElementById('chatInput'),message=input.value.trim();if(!message)return;input.value='';addBubble(message,'user');history.push({role:'user',content:message});if(!endpoint){addBubble('Live AI is not connected yet. This is an honest prototype, so I will not give you a repeated scripted answer. The next step is to deploy the secure ORBIT AI backend and connect it in Settings.','bot');return}
+let wait=document.createElement('div');wait.className='bubble bot';wait.textContent='ORBIT is thinking…';document.getElementById('chatArea').appendChild(wait);
+try{let base=endpoint.replace(/\/+$/,'');let r=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:history.slice(-12)})});if(!r.ok)throw new Error('Server returned '+r.status);let data=await r.json();if(!data.reply)throw new Error('No reply returned by backend');wait.textContent=data.reply;history.push({role:'assistant',content:data.reply})}catch(e){wait.textContent='I could not reach the ORBIT AI service. Check the backend URL and make sure the service is deployed. ('+e.message+')'}}
+function saveEndpoint(){endpoint=document.getElementById('apiUrl').value.trim();document.getElementById('apiStatus').textContent=endpoint?'Backend URL saved in this browser.':'Enter a backend URL first.';document.getElementById('connection').textContent=endpoint?'Endpoint set':'Not connected';document.getElementById('connectNotice').textContent=endpoint?'Backend URL configured. Send a message to test the connection.':'No backend configured.'}
+function addTask(){let v=document.getElementById('taskInput').value.trim();if(!v)return;tasks.push({text:v,done:false});document.getElementById('taskInput').value='';renderTasks()}
+function renderTasks(){let el=document.getElementById('tasks');el.innerHTML='';tasks.forEach((t,i)=>{let row=document.createElement('label');row.className='task'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;renderTasks()};let span=document.createElement('span');span.textContent=t.text;row.append(cb,span);el.appendChild(row)});document.getElementById('taskCount').textContent=tasks.length+' tasks'}
+function addMemory(){let v=document.getElementById('memoryInput').value.trim();if(!v)return;memories.push(v);document.getElementById('memoryInput').value='';renderMemories()}
+function renderMemories(){let el=document.getElementById('memories');el.innerHTML='';memories.forEach((m,i)=>{let c=document.createElement('div');c.className='card row';let s=document.createElement('span');s.textContent=m;let b=document.createElement('button');b.className='secondary';b.textContent='Delete';b.onclick=()=>{memories.splice(i,1);renderMemories()};c.append(s,b);el.appendChild(c)})}
+function speakDemo(){let text='Hello. I am ORBIT, your personal AI. Voice is a preview in this prototype.';if(!('speechSynthesis'in window)){document.getElementById('voiceStatus').textContent='Speech playback is not supported in this browser.';return}speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text));document.getElementById('voiceStatus').textContent='Playing a voice preview. This does not record your microphone.'}
+function studioSend(){let v=document.getElementById('idea').value.trim();if(!v)return;openPrompt('Help me develop this idea: '+v)}
+</script></body></html>

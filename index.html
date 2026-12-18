@@ -1,4 +1,42 @@
 
+async function sendChat(){
+  let input=document.getElementById('chatInput');
+  let message=input.value.trim();
+  if(!message)return;
+  input.value='';
+  addBubble(message,'user');
+  history.push({role:'user',content:message});
+
+  if(!endpoint){
+    addBubble("Live AI is not connected yet. Connect the backend in Settings first.",'bot');
+    return;
+  }
+
+  let wait=document.createElement('div');
+  wait.className='bubble bot';
+  wait.textContent="Perry's Orbit is thinking...";
+  document.getElementById('chatArea').appendChild(wait);
+
+  try{
+    let base=endpoint.replace(/\/+$/,'');
+    let r=await fetch(base+'/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:history.slice(-12)})
+    });
+
+    if(!r.ok)throw new Error('Server returned '+r.status);
+
+    let data=await r.json();
+    if(!data.reply)throw new Error('No reply returned');
+
+    wait.textContent=data.reply;
+    history.push({role:'assistant',content:data.reply});
+  }catch(e){
+    wait.textContent="Could not reach Perry's Orbit AI service. Check the backend URL and settings. ("+e.message+")";
+  }
+}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

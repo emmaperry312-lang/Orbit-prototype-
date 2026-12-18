@@ -1,141 +1,181 @@
-<!doctype html>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Perry's Orbit</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>Perry's Orbit | Everything starts with you</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b18;color:#fff;font-family:Arial,sans-serif}
-main{max-width:520px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303957;padding:12px 0}
-.brand{color:#9bb8ff;font-weight:bold;letter-spacing:2px}
-h1{font-size:30px;margin-top:40px}
-p{color:#aab6d2;line-height:1.6}
-.orb{width:145px;height:145px;margin:35px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#648bff 30%,#7946db 65%,#11172a);box-shadow:0 0 65px #657cff88}
-.card{background:#141c33;border:1px solid #293656;border-radius:17px;padding:18px;margin:15px 0}
-button{border:0;border-radius:12px;padding:14px;background:linear-gradient(110deg,#477ef6,#8658e9);color:white;font-weight:bold}
-input,textarea{width:100%;padding:14px;border-radius:11px;border:1px solid #354466;background:#090f20;color:white;margin:9px 0}
-.hidden{display:none}
+body{margin:0;background:#080b18;color:#f5f7ff;font-family:Arial,sans-serif}
+.app{max-width:650px;margin:auto;padding:20px 17px 50px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #283452}
+.logo{font-size:17px;font-weight:800;letter-spacing:2px;color:#a8c4ff}
+button{border:1px solid #465b8b;border-radius:13px;padding:12px 17px;background:linear-gradient(120deg,#386eea,#8051dc);color:white;font-weight:bold;cursor:pointer}
+h1{font-size:34px;line-height:1.15;margin-top:38px}
+p{color:#aab8d4;line-height:1.6}
+.orb{height:170px;width:170px;border-radius:50%;margin:35px auto;background:radial-gradient(circle at 35% 30%,#fff 0%,#a9d5ff 10%,#668cff 34%,#7443d8 65%,#10152b 80%);box-shadow:0 0 35px #577dff,0 0 90px #673de477;animation:pulse 4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 55px #779bff,0 0 110px #7545dd99}}
+.card{padding:19px;background:#141e36;border:1px solid #2a3b60;border-radius:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:#192541;border:1px solid #304368;border-radius:16px;padding:16px;cursor:pointer}
+.tile strong{display:block;margin-bottom:8px}
+.tile span{font-size:25px}
+.hidden{display:none!important}
+input,textarea{width:100%;background:#091226;color:white;border:1px solid #3a4e75;border-radius:12px;padding:14px;margin:8px 0;font:inherit}
 .chat{height:45vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.bubble{padding:13px;border-radius:14px;max-width:90%;white-space:pre-wrap}
-.bot{background:#202b49;align-self:flex-start}
-.user{background:#526fda;align-self:flex-end}
+.bubble{padding:13px;border-radius:15px;max-width:90%;line-height:1.5;white-space:pre-wrap}
+.bot{background:#202e4d;align-self:flex-start}
+.user{background:#496ed2;align-self:flex-end}
+.small{font-size:12px}
 </style>
 </head>
 <body>
-<main>
+<div class="app">
 <header>
-<div class="brand">✦ PERRY'S ORBIT</div>
-<button onclick="settings()">⚙ Settings</button>
+<div class="logo">✦ PERRY'S ORBIT</div>
+<button onclick="show('settings')">⚙ Settings</button>
 </header>
 
 <section id="home">
+<p class="small">YOUR PERSONAL AI COMPANION</p>
 <h1>Everything starts with you.</h1>
-<p>Your personal AI for thinking, learning, planning and creating.</p>
+<p>Think bigger. Learn faster. Plan smarter. Make things happen.</p>
 <div class="orb"></div>
 <div class="card">
-<h3>Welcome to Perry's Orbit</h3>
-<p>Your world. Your ideas. Your possibilities.</p>
-<button onclick="chatOpen()">Start a conversation →</button>
+<h2>Your world, in one place.</h2>
+<p>Meet Perry's Orbit — your personal space for ideas, knowledge and progress.</p>
+<button onclick="show('intelligence')">Enter Orbit →</button>
 </div>
+<h2>Your Orbit</h2>
+<div class="grid">
+<div class="tile" onclick="show('intelligence')"><span>✦</span><strong>Intelligence</strong><small>Think and explore</small></div>
+<div class="tile" onclick="show('planner')"><span>◷</span><strong>Planner</strong><small>Organise your day</small></div>
+<div class="tile" onclick="show('memory')"><span>◈</span><strong>Memory</strong><small>Keep useful notes</small></div>
+<div class="tile" onclick="show('learn')"><span>⌘</span><strong>Learn</strong><small>Grow your knowledge</small></div>
+<div class="tile" onclick="show('voice')"><span>◉</span><strong>Voice</strong><small>Speak to Orbit</small></div>
+<div class="tile" onclick="show('studio')"><span>✧</span><strong>Studio</strong><small>Create new ideas</small></div>
+</div>
+</section>
+
+<section id="intelligence" class="hidden">
+<h2>✦ Intelligence</h2>
+<p id="status">Connect your backend in Settings to use live AI.</p>
+<div class="card chat" id="chat">
+<div class="bubble bot">Welcome back. What would you like to work on today?</div>
+</div>
+<textarea id="message" rows="3" placeholder="Ask Perry's Orbit anything..."></textarea>
+<button onclick="send()">Send ↑</button>
+<button onclick="show('home')">Home</button>
+</section>
+
+<section id="planner" class="hidden">
+<h2>◷ Planner</h2>
+<p>Organise your goals and daily tasks.</p>
 <div class="card">
-<h3>Your workspace</h3>
-<p>✦ Intelligence</p>
-<p>◷ Planner</p>
-<p>◈ Memory</p>
-<p>◉ Voice</p>
-<p>⌘ Learn</p>
-<p>✧ Studio</p>
+<input id="task" placeholder="Add a task">
+<button onclick="addTask()">Add task</button>
+<div id="tasks"></div>
 </div>
+<button onclick="show('home')">Home</button>
 </section>
 
-<section id="conversation" class="hidden">
-<h2>Intelligence</h2>
-<p id="status">Backend not connected.</p>
-<div class="chat" id="chat">
-<div class="bubble bot">Hello! I'm Perry's Orbit. What would you like to accomplish today?</div>
+<section id="memory" class="hidden">
+<h2>◈ Memory</h2>
+<p>Save notes in this browser.</p>
+<div class="card">
+<textarea id="note" placeholder="Write a note..."></textarea>
+<button onclick="saveNote()">Save note</button>
+<div id="notes"></div>
 </div>
-<textarea id="message" rows="2" placeholder="Message Perry's Orbit..."></textarea>
-<button onclick="sendMessage()">Send message ↑</button>
-<button onclick="home()" style="background:#263653">Home</button>
+<button onclick="show('home')">Home</button>
 </section>
 
-<section id="settingsPage" class="hidden">
-<h2>Settings</h2>
-<p>Connect your Perry's Orbit backend.</p>
+<section id="learn" class="hidden">
+<h2>⌘ Learn</h2>
+<div class="card"><h3>Your learning space</h3><p>Explore new subjects, practise skills and build your knowledge with Intelligence.</p><button onclick="show('intelligence')">Start learning</button></div>
+<button onclick="show('home')">Home</button>
+</section>
+
+<section id="voice" class="hidden">
+<h2>◉ Voice</h2>
+<p>Use your browser's speech recognition if supported.</p>
+<button onclick="speak()">Start speaking</button>
+<p id="voiceResult"></p>
+<button onclick="show('home')">Home</button>
+</section>
+
+<section id="studio" class="hidden">
+<h2>✧ Studio</h2>
+<p>Turn your ideas into projects.</p>
+<textarea id="idea" placeholder="Describe your idea..."></textarea>
+<button onclick="createIdea()">Save idea</button>
+<p id="ideaResult"></p>
+<button onclick="show('home')">Home</button>
+</section>
+
+<section id="settings" class="hidden">
+<h2>⚙ Settings</h2>
+<p>Connect your deployed backend.</p>
+<div class="card">
+<label>Render backend URL</label>
 <input id="endpoint" placeholder="https://your-service.onrender.com">
-<button onclick="save()">Save connection</button>
-<p>Never enter your API secret key here.</p>
-<button onclick="home()">Back home</button>
+<button onclick="saveEndpoint()">Save URL</button>
+<p class="small">Never put your private API key here.</p>
+</div>
+<button onclick="show('home')">Home</button>
 </section>
-</main>
+</div>
 
 <script>
-let endpoint=localStorage.getItem("orbit_endpoint")||"";
+let endpoint=localStorage.getItem('orbit_endpoint')||'';
 let history=[];
-function hide(){
-document.getElementById("home").classList.add("hidden");
-document.getElementById("conversation").classList.add("hidden");
-document.getElementById("settingsPage").classList.add("hidden");
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+if(id==='settings')document.getElementById('endpoint').value=endpoint;
 }
-function chatOpen(){
-hide();
-document.getElementById("conversation").classList.remove("hidden");
+function saveEndpoint(){
+endpoint=document.getElementById('endpoint').value.trim().replace(/\/+$/,'');
+localStorage.setItem('orbit_endpoint',endpoint);
+alert('Backend URL saved.');
 }
-function settings(){
-hide();
-document.getElementById("settingsPage").classList.remove("hidden");
-document.getElementById("endpoint").value=endpoint;
+function bubble(t,who){
+let d=document.createElement('div');
+d.className='bubble '+who;d.textContent=t;
+let c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight;return d;
 }
-function home(){
-hide();
-document.getElementById("home").classList.remove("hidden");
-}
-function save(){
-endpoint=document.getElementById("endpoint").value.trim().replace(/\/+$/,"");
-localStorage.setItem("orbit_endpoint",endpoint);
-alert("Connection address saved.");
-}
-function addBubble(text,who){
-let d=document.createElement("div");
-d.className="bubble "+who;
-d.textContent=text;
-let c=document.getElementById("chat");
-c.appendChild(d);
-c.scrollTop=c.scrollHeight;
-return d;
-}
-async function sendMessage(){
-let box=document.getElementById("message");
-let message=box.value.trim();
-if(!message)return;
-box.value="";
-addBubble(message,"user");
-history.push({role:"user",content:message});
-if(!endpoint){
-addBubble("Please connect your backend in Settings first.","bot");
-return;
-}
-let waiting=addBubble("Thinking...","bot");
+async function send(){
+let box=document.getElementById('message'),m=box.value.trim();
+if(!m)return;box.value='';bubble(m,'user');history.push({role:'user',content:m});
+if(!endpoint){bubble('Please add your Render backend URL in Settings first.','bot');return;}
+let wait=bubble('Perry is thinking...','bot');
 try{
-let r=await fetch(endpoint+"/chat",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({messages:history.slice(-12)})
-});
-let data=await r.json();
-if(!r.ok)throw new Error(data.detail||"Server error");
-if(!data.reply)throw new Error("No reply received");
-waiting.textContent=data.reply;
-history.push({role:"assistant",content:data.reply});
-document.getElementById("status").textContent="Connected";
-}catch(e){
-waiting.textContent="Connection problem: "+e.message;
-document.getElementById("status").textContent="Connection failed";
+let r=await fetch(endpoint+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});
+let d=await r.json();if(!r.ok)throw Error(d.detail||'Server error');
+if(!d.reply)throw Error('No reply received');
+wait.textContent=d.reply;history.push({role:'assistant',content:d.reply});
+document.getElementById('status').textContent='Connected';
+}catch(e){wait.textContent='Connection issue: '+e.message;document.getElementById('status').textContent='Connection failed';}
 }
+function addTask(){
+let v=document.getElementById('task').value.trim();if(!v)return;
+let d=document.createElement('p');d.textContent='□ '+v;
+document.getElementById('tasks').appendChild(d);document.getElementById('task').value='';
+}
+function saveNote(){
+let v=document.getElementById('note').value.trim();if(!v)return;
+let d=document.createElement('p');d.textContent='◆ '+v;
+document.getElementById('notes').appendChild(d);document.getElementById('note').value='';
+}
+function createIdea(){
+document.getElementById('ideaResult').textContent='Idea saved in this session: '+document.getElementById('idea').value;
+}
+function speak(){
+let S=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!S){document.getElementById('voiceResult').textContent='Speech recognition is not supported in this browser.';return;}
+let r=new S();r.lang='en-US';r.onresult=e=>{let t=e.results[0][0].transcript;document.getElementById('voiceResult').textContent=t;document.getElementById('message').value=t;};r.start();
 }
 </script>
 </body>

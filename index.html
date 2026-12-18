@@ -112,7 +112,7 @@ function speak(){let S=window.SpeechRecognition||window.webkitSpeechRecognition;
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b18">
-<title>Perry's Orbit | Everything starts with you</title>
+<title>Perry's Orbit</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080b18;color:#f5f7ff;font-family:Arial,sans-serif}
@@ -144,7 +144,6 @@ input,textarea{width:100%;background:#091226;color:white;border:1px solid #3a4e7
 <div class="logo">✦ PERRY'S ORBIT</div>
 <button onclick="show('settings')">⚙ Settings</button>
 </header>
-
 <section id="home">
 <p class="small">YOUR PERSONAL AI COMPANION</p>
 <h1>Everything starts with you.</h1>
@@ -165,125 +164,51 @@ input,textarea{width:100%;background:#091226;color:white;border:1px solid #3a4e7
 <div class="tile" onclick="show('studio')"><span>✧</span><strong>Studio</strong><small>Create new ideas</small></div>
 </div>
 </section>
-
 <section id="intelligence" class="hidden">
 <h2>✦ Intelligence</h2>
 <p id="status">Connect your backend in Settings to use live AI.</p>
-<div class="card chat" id="chat">
-<div class="bubble bot">Welcome back. What would you like to work on today?</div>
-</div>
+<div class="card chat" id="chat"><div class="bubble bot">Welcome back. What would you like to work on today?</div></div>
 <textarea id="message" rows="3" placeholder="Ask Perry's Orbit anything..."></textarea>
 <button onclick="send()">Send ↑</button>
 <button onclick="show('home')">Home</button>
 </section>
-
 <section id="planner" class="hidden">
-<h2>◷ Planner</h2>
-<p>Organise your goals and daily tasks.</p>
-<div class="card">
-<input id="task" placeholder="Add a task">
-<button onclick="addTask()">Add task</button>
-<div id="tasks"></div>
-</div>
+<h2>◷ Planner</h2><p>Organise your goals and daily tasks.</p>
+<div class="card"><input id="task" placeholder="Add a task"><button onclick="addTask()">Add task</button><div id="tasks"></div></div>
 <button onclick="show('home')">Home</button>
 </section>
-
 <section id="memory" class="hidden">
-<h2>◈ Memory</h2>
-<p>Save notes in this browser.</p>
-<div class="card">
-<textarea id="note" placeholder="Write a note..."></textarea>
-<button onclick="saveNote()">Save note</button>
-<div id="notes"></div>
-</div>
+<h2>◈ Memory</h2><p>Save notes in this browser.</p>
+<div class="card"><textarea id="note" placeholder="Write a note..."></textarea><button onclick="saveNote()">Save note</button><div id="notes"></div></div>
 <button onclick="show('home')">Home</button>
 </section>
-
 <section id="learn" class="hidden">
-<h2>⌘ Learn</h2>
-<div class="card"><h3>Your learning space</h3><p>Explore new subjects, practise skills and build your knowledge with Intelligence.</p><button onclick="show('intelligence')">Start learning</button></div>
+<h2>⌘ Learn</h2><div class="card"><h3>Your learning space</h3><p>Explore new subjects, practise skills and build your knowledge with Intelligence.</p><button onclick="show('intelligence')">Start learning</button></div>
 <button onclick="show('home')">Home</button>
 </section>
-
 <section id="voice" class="hidden">
-<h2>◉ Voice</h2>
-<p>Use your browser's speech recognition if supported.</p>
-<button onclick="speak()">Start speaking</button>
-<p id="voiceResult"></p>
-<button onclick="show('home')">Home</button>
+<h2>◉ Voice</h2><p>Use your browser's speech recognition if supported.</p><button onclick="speak()">Start speaking</button><p id="voiceResult"></p><button onclick="show('home')">Home</button>
 </section>
-
 <section id="studio" class="hidden">
-<h2>✧ Studio</h2>
-<p>Turn your ideas into projects.</p>
-<textarea id="idea" placeholder="Describe your idea..."></textarea>
-<button onclick="createIdea()">Save idea</button>
-<p id="ideaResult"></p>
-<button onclick="show('home')">Home</button>
+<h2>✧ Studio</h2><p>Turn your ideas into projects.</p><textarea id="idea" placeholder="Describe your idea..."></textarea><button onclick="createIdea()">Save idea</button><p id="ideaResult"></p><button onclick="show('home')">Home</button>
 </section>
-
 <section id="settings" class="hidden">
-<h2>⚙ Settings</h2>
-<p>Connect your deployed backend.</p>
-<div class="card">
-<label>Render backend URL</label>
-<input id="endpoint" placeholder="https://your-service.onrender.com">
-<button onclick="saveEndpoint()">Save URL</button>
-<p class="small">Never put your private API key here.</p>
-</div>
+<h2>⚙ Settings</h2><p>Connect your deployed backend.</p>
+<div class="card"><label>Render backend URL</label><input id="endpoint" placeholder="https://your-service.onrender.com"><button onclick="saveEndpoint()">Save URL</button><p class="small">Never put your private API key here.</p></div>
 <button onclick="show('home')">Home</button>
 </section>
 </div>
-
 <script>
 let endpoint=localStorage.getItem('orbit_endpoint')||'';
 let history=[];
-function show(id){
-document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-if(id==='settings')document.getElementById('endpoint').value=endpoint;
-}
-function saveEndpoint(){
-endpoint=document.getElementById('endpoint').value.trim().replace(/\/+$/,'');
-localStorage.setItem('orbit_endpoint',endpoint);
-alert('Backend URL saved.');
-}
-function bubble(t,who){
-let d=document.createElement('div');
-d.className='bubble '+who;d.textContent=t;
-let c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight;return d;
-}
-async function send(){
-let box=document.getElementById('message'),m=box.value.trim();
-if(!m)return;box.value='';bubble(m,'user');history.push({role:'user',content:m});
-if(!endpoint){bubble('Please add your Render backend URL in Settings first.','bot');return;}
-let wait=bubble('Perry is thinking...','bot');
-try{
-let r=await fetch(endpoint+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});
-let d=await r.json();if(!r.ok)throw Error(d.detail||'Server error');
-if(!d.reply)throw Error('No reply received');
-wait.textContent=d.reply;history.push({role:'assistant',content:d.reply});
-document.getElementById('status').textContent='Connected';
-}catch(e){wait.textContent='Connection issue: '+e.message;document.getElementById('status').textContent='Connection failed';}
-}
-function addTask(){
-let v=document.getElementById('task').value.trim();if(!v)return;
-let d=document.createElement('p');d.textContent='□ '+v;
-document.getElementById('tasks').appendChild(d);document.getElementById('task').value='';
-}
-function saveNote(){
-let v=document.getElementById('note').value.trim();if(!v)return;
-let d=document.createElement('p');d.textContent='◆ '+v;
-document.getElementById('notes').appendChild(d);document.getElementById('note').value='';
-}
-function createIdea(){
-document.getElementById('ideaResult').textContent='Idea saved in this session: '+document.getElementById('idea').value;
-}
-function speak(){
-let S=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!S){document.getElementById('voiceResult').textContent='Speech recognition is not supported in this browser.';return;}
-let r=new S();r.lang='en-US';r.onresult=e=>{let t=e.results[0][0].transcript;document.getElementById('voiceResult').textContent=t;document.getElementById('message').value=t;};r.start();
-}
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='settings')document.getElementById('endpoint').value=endpoint;}
+function saveEndpoint(){endpoint=document.getElementById('endpoint').value.trim().replace(/\/+$/,'');localStorage.setItem('orbit_endpoint',endpoint);alert('Backend URL saved.');}
+function bubble(t,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=t;let c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
+async function send(){let box=document.getElementById('message'),m=box.value.trim();if(!m)return;box.value='';bubble(m,'user');history.push({role:'user',content:m});if(!endpoint){bubble('Please add your Render backend URL in Settings first.','bot');return;}let wait=bubble('Perry is thinking...','bot');try{let r=await fetch(endpoint+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});let d=await r.json();if(!r.ok)throw Error(d.detail||'Server error');if(!d.reply)throw Error('No reply received');wait.textContent=d.reply;history.push({role:'assistant',content:d.reply});document.getElementById('status').textContent='Connected';}catch(e){wait.textContent='Connection issue: '+e.message;document.getElementById('status').textContent='Connection failed';}}
+function addTask(){let v=document.getElementById('task').value.trim();if(!v)return;let d=document.createElement('p');d.textContent='□ '+v;document.getElementById('tasks').appendChild(d);document.getElementById('task').value='';}
+function saveNote(){let v=document.getElementById('note').value.trim();if(!v)return;let d=document.createElement('p');d.textContent='◆ '+v;document.getElementById('notes').appendChild(d);document.getElementById('note').value='';}
+function createIdea(){document.getElementById('ideaResult').textContent='Idea saved in this session: '+document.getElementById('idea').value;}
+function speak(){let S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){document.getElementById('voiceResult').textContent='Speech recognition is not supported in this browser.';return;}let r=new S();r.lang='en-US';r.onresult=e=>{let t=e.results[0][0].transcript;document.getElementById('voiceResult').textContent=t;document.getElementById('message').value=t;};r.start();}
 </script>
 </body>
 </html>
